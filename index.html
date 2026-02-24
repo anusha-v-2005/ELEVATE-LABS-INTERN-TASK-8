@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Blog Layout - Bootstrap 5</title>
+    
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome for social media icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Minimal custom CSS - using Bootstrap utilities wherever possible */
+        .blog-card {
+            transition: transform 0.3s ease;
+            /* Card shadow using Bootstrap shadow class, hover effect custom */
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-img-wrapper {
+            overflow: hidden;
+        }
+        
+        .card-img-wrapper img {
+            transition: transform 0.3s ease;
+        }
+        
+        .card-img-wrapper img:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Custom button styling override */
+        .btn-read-more {
+            /* Using Bootstrap btn-primary class, custom styling for hover */
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    
+    <!-- ============================================
+         NAVBAR COMPONENT
+         Bootstrap navbar component with:
+         - navbar class for base styling
+         - navbar-expand-lg for responsive collapse at large breakpoint
+         - navbar-dark + bg-dark for dark theme
+         ============================================ -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+        <div class="container">
+            <!-- Brand Name -->
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-blog me-2"></i>MyBlog
+            </a>
+            
+            <!-- Hamburger Toggler Button for Mobile -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+                    data-bs-target="#navbarNav" aria-controls="navbarNav" 
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Navigation Links -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         MAIN CONTENT AREA
+         Bootstrap container with grid system
+         ============================================ -->
+    <main class="flex-grow-1">
+        <div class="container py-5">
+            <!-- Page Title -->
+            <h1 class="text-center mb-5 fw-bold text-dark">Latest Blog Posts</h1>
+            
+            <!-- ============================================
+                 BOOTSTRAP GRID SYSTEM
+                 - row: creates the grid container
+                 - col-lg-4: 3 cards per row on desktop
+                 - col-md-6: 2 cards per row on tablet
+                 - col-12: 1 card per row on mobile
+                 - g-4: gutter between columns
+                 ============================================ -->
+            <div class="row g-4">
+                
+                <!-- Blog Card 1 -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 shadow rounded">
+                        <!-- Card Image -->
+                        <div class="card-img-wrapper">
+                            <img src="https://picsum.photos/400/250?random=1" 
+                                 class="card-img-top" 
+                                 alt="Blog Post Image">
+                        </div>
+                        <!-- Card Body -->
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Getting Started with Web Development</h5>
+                            <p class="card-text text-muted">
+                                Learn the fundamentals of web development including HTML, CSS, and JavaScript. 
+                                Start your journey to become a full-stack developer today!
+                            </p>
+                            <!-- Read More Button using Bootstrap btn classes -->
+                            <a href="#" class="btn btn-primary btn-read-more">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Blog Card 2 -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 shadow rounded">
+                        <div class="card-img-wrapper">
+                            <img src="https://picsum.photos/400/250?random=2" 
+                                 class="card-img-top" 
+                                 alt="Blog Post Image">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Mastering Bootstrap 5</h5>
+                            <p class="card-text text-muted">
+                                Discover the power of Bootstrap 5 and learn how to create 
+                                responsive, mobile-first websites with ease using this popular framework.
+                            </p>
+                            <a href="#" class="btn btn-primary btn-read-more">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Blog Card 3 -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 shadow rounded">
+                        <div class="card-img-wrapper">
+                            <img src="https://picsum.photos/400/250?random=3" 
+                                 class="card-img-top" 
+                                 alt="Blog Post Image">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">JavaScript ES6+ Features</h5>
+                            <p class="card-text text-muted">
+                                Explore modern JavaScript features including arrow functions, 
+                                destructuring, promises, and async/await for better code.
+                            </p>
+                            <a href="#" class="btn btn-primary btn-read-more">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Blog Card 4 -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 shadow rounded">
+                        <div class="card-img-wrapper">
+                            <img src="https://picsum.photos/400/250?random=4" 
+                                 class="card-img-top" 
+                                 alt="Blog Post Image">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Responsive Design Best Practices</h5>
+                            <p class="card-text text-muted">
+                                Learn how to create websites that look great on all devices 
+                                using responsive design techniques and media queries.
+                            </p>
+                            <a href="#" class="btn btn-primary btn-read-more">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Blog Card 5 -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 shadow rounded">
+                        <div class="card-img-wrapper">
+                            <img src="https://picsum.photos/400/250?random=5" 
+                                 class="card-img-top" 
+                                 alt="Blog Post Image">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">CSS Flexbox & Grid</h5>
+                            <p class="card-text text-muted">
+                                Master modern CSS layout techniques with Flexbox and CSS Grid 
+                                to create complex and responsive layouts effortlessly.
+                            </p>
+                            <a href="#" class="btn btn-primary btn-read-more">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Blog Card 6 -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 shadow rounded">
+                        <div class="card-img-wrapper">
+                            <img src="https://picsum.photos/400/250?random=6" 
+                                 class="card-img-top" 
+                                 alt="Blog Post Image">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Web Performance Optimization</h5>
+                            <p class="card-text text-muted">
+                                Tips and techniques to improve your website's loading speed 
+                                and overall performance for better user experience.
+                            </p>
+                            <a href="#" class="btn btn-primary btn-read-more">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                
+            </div> <!-- End of row -->
+        </div> <!-- End of container -->
+    </main>
+
+    <!-- ============================================
+         FOOTER COMPONENT
+         Bootstrap bg-dark, text-light utility classes
+         Social media icons using Font Awesome
+         ============================================ -->
+    <footer class="bg-dark text-light py-4 mt-auto">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <!-- Centered text using Bootstrap text-center -->
+                    <div class="text-center mb-3">
+                        <!-- Social Media Icons -->
+                        <a href="#" class="text-light me-3 text-decoration-none">
+                            <i class="fab fa-facebook fa-lg"></i>
+                        </a>
+                        <a href="#" class="text-light me-3 text-decoration-none">
+                            <i class="fab fa-twitter fa-lg"></i>
+                        </a>
+                        <a href="#" class="text-light me-3 text-decoration-none">
+                            <i class="fab fa-instagram fa-lg"></i>
+                        </a>
+                        <a href="#" class="text-light me-3 text-decoration-none">
+                            <i class="fab fa-linkedin fa-lg"></i>
+                        </a>
+                        <a href="#" class="text-light text-decoration-none">
+                            <i class="fab fa-github fa-lg"></i>
+                        </a>
+                    </div>
+                    
+                    <!-- Copyright text -->
+                    <p class="mb-0 text-center">
+                        &copy; 2024 MyBlog. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
